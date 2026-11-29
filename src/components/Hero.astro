@@ -3,10 +3,10 @@ import Logo from "./Logo.astro";
 import {
   macDownloadHref,
   winDownloadHref,
-  MAC_RELEASES_LIVE,
   WIN_RELEASES_LIVE,
   ANY_RELEASE_LIVE,
   MAC_APP_STORE_URL,
+  DIRECT_DOWNLOAD_VISIBLE,
 } from "../data/links.ts";
 ---
 
@@ -21,12 +21,12 @@ import {
         A Markdown editor.
       </h1>
       <p class="lede">
-        mMDd is a minimal Markdown editor for macOS and Windows.
-        Newsprint paper warmth, vintage red accent, no clutter — just you and
-        the words.
+        mMDd is a minimal Markdown editor for Mac. Warm paper, a vintage red
+        accent, no clutter. Just you and the words.
       </p>
 
       <div class="hero-actions">
+        {DIRECT_DOWNLOAD_VISIBLE && (
         <a class="btn btn-primary" href={macDownloadHref}>
           <svg
             width="16"
@@ -41,7 +41,8 @@ import {
           </svg>
           Download for Mac
         </a>
-        {WIN_RELEASES_LIVE && (
+        )}
+        {DIRECT_DOWNLOAD_VISIBLE && WIN_RELEASES_LIVE && (
           <a class="btn btn-secondary" href={winDownloadHref}>
             <svg
               width="16"
@@ -67,19 +68,18 @@ import {
           <img src="/mac-app-store-badge.svg" alt="Download on the App Store" />
         </a>
       </div>
-      <p class="hero-note">
-        {ANY_RELEASE_LIVE ? (
-          <>
-            Apple Silicon by default · Unsigned during launch —
-            <a href="#install"> see install note</a>.
-          </>
-        ) : (
-          <>Builds coming to GitHub Releases soon · Free forever.</>
-        )}
-        {MAC_RELEASES_LIVE && !WIN_RELEASES_LIVE && (
-          <span class="hero-note-aside">Windows build coming soon.</span>
-        )}
-      </p>
+      {DIRECT_DOWNLOAD_VISIBLE && (
+        <p class="hero-note">
+          {ANY_RELEASE_LIVE ? (
+            <>
+              Direct download is Apple Silicon.
+              <a href="#install"> Intel build and install steps</a>.
+            </>
+          ) : (
+            <>Builds coming to GitHub Releases soon.</>
+          )}
+        </p>
+      )}
     </div>
 
     <div class="hero-art" aria-hidden="true">

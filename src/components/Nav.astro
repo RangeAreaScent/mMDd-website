@@ -1,5 +1,6 @@
 ---
 import Logo from "./Logo.astro";
+import { DIRECT_DOWNLOAD_VISIBLE } from "../data/links.ts";
 ---
 
 <nav class="nav">
@@ -14,7 +15,7 @@ import Logo from "./Logo.astro";
       <a href="#themes">Themes</a>
       <a href="#fonts">Fonts</a>
       <a href="#support">Support</a>
-      <a href="#install">Install</a>
+      <a href="#install">{DIRECT_DOWNLOAD_VISIBLE ? "Install" : "Tip"}</a>
     </div>
 
     <div class="nav-actions">

@@ -2,11 +2,15 @@
 // Theme palettes mirror the app's themes.css so the preview cards are
 // pixel-accurate. Layout is a simple Typora-style cascade — windows
 // stacked left-to-right, rightmost fully visible, the rest peek out.
+// The app's fifth free theme, System, has no palette of its own (it follows
+// macOS light or dark), so it is described in the lede, not shown as a card.
+// Card ids are the site's CSS ids: "mmdd" is the app's Paper, "newsprint" is
+// the app's mMDd.
 
 const themes = [
   {
     id: "mmdd",
-    label: "mMDd",
+    label: "Paper",
     bg: "#ffffff",
     fg: "#2c2c2e",
     fgSoft: "#6e6e73",
@@ -16,7 +20,7 @@ const themes = [
   },
   {
     id: "mmdd-dark",
-    label: "mMDd dark",
+    label: "Paper (dark)",
     bg: "#1c1c22",
     fg: "#d4d4d8",
     fgSoft: "#8a8a93",
@@ -76,7 +80,7 @@ const themes = [
   },
   {
     id: "newsprint-dark",
-    label: "Newsprint dark",
+    label: "mMDd (dark)",
     bg: "#1c1a17",
     fg: "#e8e3d6",
     fgSoft: "#a09b8e",
@@ -86,7 +90,7 @@ const themes = [
   },
   {
     id: "newsprint",
-    label: "Newsprint",
+    label: "mMDd",
     bg: "#f7f7f4",
     fg: "#2b2b2b",
     fgSoft: "#6b6b6b",
@@ -104,8 +108,10 @@ const themes = [
       <div class="eyebrow">Themes</div>
       <h2>Ten themes.<br />One feels like home.</h2>
       <p class="lede">
-        Five ship free with every install. Five more come as a thank-you for
-        supporters. Newsprint is the default — warm paper and vintage red.
+        Five come with every install: mMDd, mMDd (dark), Paper, Paper (dark),
+        and System, which follows macOS light or dark. Five more come with Pro,
+        a one-time purchase: Solarized, Night Owl, Forest, Coder and Matrix.
+        mMDd is the default, warm paper with a vintage red accent.
       </p>
     </div>
 
@@ -135,8 +141,8 @@ const themes = [
               <div class="card-body">
                 <div class="cd-h">A Few Lines</div>
                 <p class="cd-p">
-                  A clean room and an empty page —
-                  <em>that's all you need to begin</em>.
+                  A clean room and an empty page.
+                  <em>That's all you need to begin</em>.
                 </p>
                 <p class="cd-p">
                   Pour the coffee. <a class="cd-link">Open the file.</a>

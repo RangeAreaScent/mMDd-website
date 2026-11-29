@@ -1,5 +1,13 @@
 ---
-import { GUMROAD_URL } from "../data/links.ts";
+import {
+  GUMROAD_URL,
+  MAC_APP_STORE_URL,
+  DIRECT_DOWNLOAD_VISIBLE,
+} from "../data/links.ts";
+
+// Pro is bought where the app was downloaded: in the Mac App Store build it is
+// an in-app purchase, in the direct build it is a Gumroad license key.
+const proHref = DIRECT_DOWNLOAD_VISIBLE ? GUMROAD_URL : MAC_APP_STORE_URL;
 ---
 
 <section id="support" class="support">
@@ -7,17 +15,17 @@ import { GUMROAD_URL } from "../data/links.ts";
     <div class="support-card">
       <div class="support-text">
         <div class="eyebrow">Support</div>
-        <h2>mMDd is free.<br />Forever.</h2>
+        <h2>mMDd is free.<br />Pro is optional.</h2>
         <p class="lede">
-          No subscription. No tracking. No upsell pop-ups.
-          Get mMDd Pro and you'll get five extra themes and six extra fonts
-          — a small token of gratitude for supporting the app, not a paywall.
+          No subscription. No tracking. No upsell pop-ups. Every function is
+          included. mMDd Pro adds five more themes and six more fonts, as a
+          one-time purchase.
         </p>
 
         <div class="support-actions">
           <a
             class="btn btn-coffee"
-            href={GUMROAD_URL}
+            href={proHref}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -34,21 +42,36 @@ import { GUMROAD_URL } from "../data/links.ts";
             </svg>
             Get mMDd Pro
           </a>
-          <a class="btn btn-ghost" href="#download">How to redeem a license key →</a>
+          <a class="btn btn-ghost" href="#download">How to unlock Pro →</a>
         </div>
 
         <div class="support-steps" id="download">
-          <h3 class="steps-h">Got a license key?</h3>
+          <h3 class="steps-h">Unlock mMDd Pro</h3>
           <ol class="steps-list">
             <li>
-              Open mMDd, click the <span class="kbd">⚙</span> gear icon next
-              to the <span class="kbd">+</span>.
+              Open mMDd and click the <span class="kbd">⚙</span> gear icon at
+              the top right to open Settings.
             </li>
             <li>
-              Scroll to <em>Unlock</em> and paste your license key.
+              In the <em>Appearance</em> tab, scroll to the
+              <em>mMDd Pro</em> card at the bottom.
             </li>
             <li>
-              Five Pro themes and six Pro fonts appear instantly. That's it.
+              {DIRECT_DOWNLOAD_VISIBLE ? (
+                <>
+                  Mac App Store version: click <em>Buy mMDd Pro</em>, or
+                  <em>Restore Purchases</em> if you already bought it. Direct
+                  download: paste your license key into the field.
+                </>
+              ) : (
+                <>
+                  Click <em>Buy mMDd Pro</em>. Already bought it? Click
+                  <em>Restore Purchases</em>.
+                </>
+              )}
+            </li>
+            <li>
+              Five Pro themes and six Pro fonts appear right away. That's it.
             </li>
           </ol>
         </div>

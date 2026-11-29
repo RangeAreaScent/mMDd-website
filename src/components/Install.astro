@@ -3,12 +3,18 @@
 // signed with the DOIE LLC Developer ID cert and notarized by Apple, so
 // Gatekeeper accepts it on first launch. Two clicks, no Terminal.
 
-import { DOWNLOAD, MAC_RELEASES_LIVE } from "../data/links.ts";
+import {
+  DOWNLOAD,
+  MAC_RELEASES_LIVE,
+  DIRECT_DOWNLOAD_VISIBLE,
+} from "../data/links.ts";
 ---
 
 <section id="install" class="install">
   <div class="container">
     <div class="install-card">
+      {DIRECT_DOWNLOAD_VISIBLE ? (
+      <>
       <div class="install-head">
         <span class="eyebrow eyebrow-tight">First-time install · 10 seconds</span>
         <h2>Drag, drop, done.</h2>
@@ -38,6 +44,13 @@ import { DOWNLOAD, MAC_RELEASES_LIVE } from "../data/links.ts";
           </div>
         </li>
       </ol>
+      </>
+      ) : (
+      <div class="install-head">
+        <span class="eyebrow eyebrow-tight">Tip</span>
+        <h2>Open every Markdown file in mMDd.</h2>
+      </div>
+      )}
 
       <div class="install-tip-row">
         <div class="install-tip-icon" aria-hidden="true">
@@ -53,7 +66,7 @@ import { DOWNLOAD, MAC_RELEASES_LIVE } from "../data/links.ts";
         </p>
       </div>
 
-      {MAC_RELEASES_LIVE && (
+      {DIRECT_DOWNLOAD_VISIBLE && MAC_RELEASES_LIVE && (
         <p class="install-arch">
           Intel Mac?
           <a href={DOWNLOAD.macIntel}>Download the Intel build</a>

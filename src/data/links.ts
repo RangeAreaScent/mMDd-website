@@ -45,6 +45,13 @@ export const winDownloadHref = WIN_RELEASES_LIVE
 // Whether any release is live (controls "Coming soon" copy in the Hero).
 export const ANY_RELEASE_LIVE = MAC_RELEASES_LIVE || WIN_RELEASES_LIVE;
 
+// Decided 2026-11-29: hidden. true = the direct (GitHub DMG + Gumroad) download
+// stays visible next to the Mac App Store badge. false = the Mac App Store is
+// the one place to get and manage mMDd: Hero, Install, Support, Nav and Footer
+// all read this flag. GitHub Releases and the Gumroad product stay up either
+// way, so existing direct users and their license keys keep working.
+export const DIRECT_DOWNLOAD_VISIBLE = false;
+
 // Other off-site links.
 export const GUMROAD_URL = "https://doieuser.gumroad.com/l/mmdd-pro?wanted=true";
 export const WEBSITE_REPO = "https://github.com/RangeAreaScent/mMDd-website";

@@ -1,6 +1,10 @@
 ---
 import Logo from "./Logo.astro";
-import { GUMROAD_URL } from "../data/links.ts";
+import {
+  GUMROAD_URL,
+  MAC_APP_STORE_URL,
+  DIRECT_DOWNLOAD_VISIBLE,
+} from "../data/links.ts";
 
 const year = new Date().getFullYear();
 ---
@@ -16,8 +20,8 @@ const year = new Date().getFullYear();
       <a href="#themes">Themes</a>
       <a href="#fonts">Fonts</a>
       <a href="#support">Support</a>
-      <a href="#install">Install</a>
-      <a href={GUMROAD_URL} target="_blank" rel="noopener noreferrer">Get mMDd Pro</a>
+      <a href="#install">{DIRECT_DOWNLOAD_VISIBLE ? "Install" : "Tip"}</a>
+      <a href={DIRECT_DOWNLOAD_VISIBLE ? GUMROAD_URL : MAC_APP_STORE_URL} target="_blank" rel="noopener noreferrer">Get mMDd Pro</a>
     </nav>
     <div class="footer-fine">
       <span>© {year} mMDd · Made with care.</span>
