@@ -169,7 +169,8 @@ hardcoded) while letting downloads work for everyone.
 
 - `mMDd-mac-arm64.dmg` (Apple Silicon)
 - `mMDd-mac-x64.dmg` (Intel)
-- `mMDd-win-setup.exe` (Windows, future)
+- `mMDd-win-x64.exe` (Windows, since v1.2.0; the site links to that version,
+  not to `latest`, because `latest` is still the Mac-only v1.1.3)
 
 GitHub's `/releases/latest/download/<name>` URL redirects to the newest
 release with that exact asset name. So upgrading versions is just

@@ -19,13 +19,14 @@ export const RELEASES_PAGE = `${RELEASES_REPO}/releases`;
 export const DOWNLOAD = {
   macArm: `${RELEASES_REPO}/releases/latest/download/mMDd-mac-arm64.dmg`,
   macIntel: `${RELEASES_REPO}/releases/latest/download/mMDd-mac-x64.dmg`,
-  winInstaller: `${RELEASES_REPO}/releases/latest/download/mMDd-win-setup.exe`,
+  // Fixed version: "latest" is a Mac-only release until Mac and Windows ship together.
+  winInstaller: `${RELEASES_REPO}/releases/download/v1.2.0/mMDd-win-x64.exe`,
 } as const;
 
 // Per-platform release availability. Flip to true once that platform's asset
 // is published in the latest release.
 export const MAC_RELEASES_LIVE = true;
-export const WIN_RELEASES_LIVE = false;
+export const WIN_RELEASES_LIVE = true;
 
 // Convenience hrefs — pick the right URL based on the live flags.
 // Mac defaults to Apple Silicon (dominant since 2020); Intel users can grab
@@ -45,6 +46,7 @@ export const winDownloadHref = WIN_RELEASES_LIVE
 // Whether any release is live (controls "Coming soon" copy in the Hero).
 export const ANY_RELEASE_LIVE = MAC_RELEASES_LIVE || WIN_RELEASES_LIVE;
 
+// Mac only: the Windows download follows WIN_RELEASES_LIVE.
 // Decided 2026-11-29: hidden. true = the direct (GitHub DMG + Gumroad) download
 // stays visible next to the Mac App Store badge. false = the Mac App Store is
 // the one place to get and manage mMDd: Hero, Install, Support, Nav and Footer

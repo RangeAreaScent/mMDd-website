@@ -3,6 +3,7 @@ import {
   GUMROAD_URL,
   MAC_APP_STORE_URL,
   DIRECT_DOWNLOAD_VISIBLE,
+  WIN_RELEASES_LIVE,
 } from "../data/links.ts";
 
 // Pro is bought where the app was downloaded: in the Mac App Store build it is
@@ -67,6 +68,12 @@ const proHref = DIRECT_DOWNLOAD_VISIBLE ? GUMROAD_URL : MAC_APP_STORE_URL;
                 <>
                   Click <em>Buy mMDd Pro</em>. Already bought it? Click
                   <em>Restore Purchases</em>.
+                </>
+              )}
+              {WIN_RELEASES_LIVE && (
+                <>
+                  {" "}On Windows, <a href={GUMROAD_URL} target="_blank" rel="noopener noreferrer">buy a license key on Gumroad</a>
+                  and paste it into the field.
                 </>
               )}
             </li>

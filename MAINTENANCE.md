@@ -82,7 +82,7 @@ RELEASES_REPO         // Binary releases repo
 RELEASES_PAGE         // /releases — safe fallback
 DOWNLOAD.macArm       // /releases/latest/download/mMDd-mac-arm64.dmg
 DOWNLOAD.macIntel     // /releases/latest/download/mMDd-mac-x64.dmg
-DOWNLOAD.winInstaller // /releases/latest/download/mMDd-win-setup.exe
+DOWNLOAD.winInstaller // /releases/download/v1.2.0/mMDd-win-x64.exe
 MAC_RELEASES_LIVE     // bool — show direct Mac download?
 WIN_RELEASES_LIVE     // bool — show Windows button at all?
 BMC_URL               // Buy Me a Coffee
@@ -144,37 +144,18 @@ to the new build. **No website change needed for routine version bumps.**
 
 ---
 
-## 6. Adding Windows support
+## 6. Windows releases
 
-When the Windows EXE is ready:
+Live since 2026-12-29 (v1.2.0). For a new version:
 
-### 6.1. Build + rename
+1. In the app repo: `npm run dist:win` makes `dist/mMDd-win-x64.exe`
+2. Attach it to the release in `RangeAreaScent/mMDd-releases`. If that release
+   has no Mac files, create it with `--latest=false`: the Mac links follow
+   `latest` and would break
+3. Change the version in `DOWNLOAD.winInstaller` (`src/data/links.ts`) and push
 
-```bash
-cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/App\ Projects/mMDd
-npm run dist:win
-cp "dist/mMDd Setup 1.0.X.exe" dist/mMDd-win-setup.exe
-```
-
-### 6.2. Attach to the current (or new) release
-
-```bash
-gh release upload v1.0.X dist/mMDd-win-setup.exe \
-  --repo RangeAreaScent/mMDd-releases
-```
-
-### 6.3. Flip the flag
-
-```bash
-cd mMDd_website
-# Edit src/data/links.ts:
-#   export const WIN_RELEASES_LIVE = true;
-git commit -am "Enable Windows download"
-git push
-```
-
-The Windows button reappears on the Hero. The "Windows build coming soon"
-aside in the hero note disappears automatically.
+`WIN_RELEASES_LIVE` shows or hides the Windows button, its note and the
+license key step. When the installer is signed, remove the note in `Hero.astro`.
 
 ---
 

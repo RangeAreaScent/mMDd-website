@@ -21,8 +21,8 @@ import {
         A Markdown editor.
       </h1>
       <p class="lede">
-        mMDd is a minimal Markdown editor for Mac. Warm paper, a vintage red
-        accent, no clutter. Just you and the words.
+        mMDd is a minimal Markdown editor for Mac and Windows. Warm paper, a
+        vintage red accent, no clutter. Just you and the words.
       </p>
 
       <div class="hero-actions">
@@ -42,7 +42,7 @@ import {
           Download for Mac
         </a>
         )}
-        {DIRECT_DOWNLOAD_VISIBLE && WIN_RELEASES_LIVE && (
+        {WIN_RELEASES_LIVE && (
           <a class="btn btn-secondary" href={winDownloadHref}>
             <svg
               width="16"
@@ -78,6 +78,13 @@ import {
           ) : (
             <>Builds coming to GitHub Releases soon.</>
           )}
+        </p>
+      )}
+      {WIN_RELEASES_LIVE && (
+        <p class="hero-note">
+          Windows 10 or later, 64-bit. The installer isn't signed yet, so
+          Windows shows a warning: choose <em>More info</em>, then
+          <em>Run anyway</em>.
         </p>
       )}
     </div>
